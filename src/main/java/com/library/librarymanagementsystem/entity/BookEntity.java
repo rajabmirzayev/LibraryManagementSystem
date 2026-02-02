@@ -6,7 +6,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 @Entity
-@Table(name = "book-entity")
+@Table(name = "book_entity")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
 @AllArgsConstructor
@@ -14,11 +14,11 @@ import lombok.experimental.FieldDefaults;
 @Builder
 public class BookEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
     String title;
     String author;
-    int publicationYear;
+    Integer publicationYear;
     Genre genre;
     boolean available;
     String description;
