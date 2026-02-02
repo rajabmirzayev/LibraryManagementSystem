@@ -1,0 +1,30 @@
+package com.library.librarymanagementsystem.entity;
+
+import com.library.librarymanagementsystem.util.enums.Role;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "user-entity")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class UserEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    Long id;
+    String firstName;
+    String lastName;
+    String email;
+    String password;
+    String phoneNumber;
+    Role role;
+    int reservationCount;
+    LocalDate registrationDate;
+    boolean active;
+}
