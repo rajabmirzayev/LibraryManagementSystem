@@ -2,6 +2,7 @@ package com.library.librarymanagementsystem.mapper;
 
 import com.library.librarymanagementsystem.dto.book.CreateBookRequest;
 import com.library.librarymanagementsystem.dto.book.CreateBookResponse;
+import com.library.librarymanagementsystem.dto.book.DeleteBookResponse;
 import com.library.librarymanagementsystem.entity.BookEntity;
 import org.springframework.stereotype.Component;
 
@@ -29,6 +30,17 @@ public class BookMapper {
                 .genre(createBookRequest.getGenre())
                 .available(true)
                 .description(createBookRequest.getDescription())
+                .build();
+    }
+
+    public DeleteBookResponse toDeleteBookResponse(BookEntity bookEntity) {
+        return DeleteBookResponse.builder()
+                .id(bookEntity.getId())
+                .title(bookEntity.getTitle())
+                .author(bookEntity.getAuthor())
+                .publicationYear(bookEntity.getPublicationYear())
+                .genre(bookEntity.getGenre())
+                .description(bookEntity.getDescription())
                 .build();
     }
 }

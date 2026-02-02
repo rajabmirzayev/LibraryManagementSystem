@@ -1,6 +1,9 @@
 package com.library.librarymanagementsystem.dto.book;
 
 import com.library.librarymanagementsystem.util.enums.Genre;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -10,6 +13,8 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @Builder
 public class CreateBookResponse {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
     String title;
     String author;

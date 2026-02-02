@@ -1,6 +1,8 @@
 package com.library.librarymanagementsystem.exception;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
+import lombok.NonNull;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -13,12 +15,17 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, Errors errors) {
+    public ResponseEntity<@NonNull ApiResponse<?>> handleMethodArgumentNotValidException(Errors errors) {
         Map<String, String> errorMap = new HashMap<>();
         errors.getFieldErrors().forEach((fieldError) -> {
             errorMap.put(fieldError.getField(), fieldError.getDefaultMessage());
         });
 
         return ResponseEntity.badRequest().body(ApiResponse.validationError(errorMap));
+    }
+
+    @ExceptionHandler(BookNotFoundException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> bookNotFoundException(BookNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.bookNotFoundError(exception));
     }
 }
