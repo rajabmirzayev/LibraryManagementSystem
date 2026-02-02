@@ -1,9 +1,7 @@
 package com.library.librarymanagementsystem.controller;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
-import com.library.librarymanagementsystem.dto.book.CreateBookRequest;
-import com.library.librarymanagementsystem.dto.book.CreateBookResponse;
-import com.library.librarymanagementsystem.dto.book.DeleteBookResponse;
+import com.library.librarymanagementsystem.dto.book.*;
 import com.library.librarymanagementsystem.service.BookService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
@@ -25,11 +23,20 @@ public class BookController {
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<@NonNull ApiResponse<DeleteBookResponse>> deleteBook(
             @PathVariable Long id
     ) {
         var response = bookService.deleteBook(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<@NonNull ApiResponse<UpdateBookResponse>> updateBook(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateBookRequest request
+    ) {
+        var response = bookService.updateBook(id, request);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }

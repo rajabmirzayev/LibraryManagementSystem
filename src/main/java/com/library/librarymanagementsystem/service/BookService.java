@@ -1,8 +1,6 @@
 package com.library.librarymanagementsystem.service;
 
-import com.library.librarymanagementsystem.dto.book.CreateBookRequest;
-import com.library.librarymanagementsystem.dto.book.CreateBookResponse;
-import com.library.librarymanagementsystem.dto.book.DeleteBookResponse;
+import com.library.librarymanagementsystem.dto.book.*;
 import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.exception.BookNotFoundException;
 import com.library.librarymanagementsystem.mapper.BookMapper;
@@ -33,5 +31,17 @@ public class BookService {
         bookRepository.delete(book);
 
         return bookMapper.toDeleteBookResponse(book);
+    }
+
+    public UpdateBookResponse updateBook(Long id, UpdateBookRequest updateBookRequest) {
+        BookEntity book = bookRepository.findById(id.intValue())
+                .orElseThrow(BookNotFoundException::new);
+
+        BookEntity updatedBook = bookMapper.toBookEntity(updateBookRequest);
+        updatedBook.setId(book.getId());
+
+        bookRepository.save(updatedBook);
+
+        return bookMapper.toUpdateBookResponse(updatedBook);
     }
 }
