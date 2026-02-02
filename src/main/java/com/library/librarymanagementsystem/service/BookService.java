@@ -8,6 +8,8 @@ import com.library.librarymanagementsystem.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class BookService {
@@ -43,5 +45,9 @@ public class BookService {
         bookRepository.save(updatedBook);
 
         return bookMapper.toUpdateBookResponse(updatedBook);
+    }
+
+    public List<BookEntity> getAllBooks() {
+        return bookRepository.findAll();
     }
 }

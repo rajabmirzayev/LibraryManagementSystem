@@ -2,12 +2,15 @@ package com.library.librarymanagementsystem.controller;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
 import com.library.librarymanagementsystem.dto.book.*;
+import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.service.BookService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/book")
@@ -37,6 +40,12 @@ public class BookController {
             @Valid @RequestBody UpdateBookRequest request
     ) {
         var response = bookService.updateBook(id, request);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @GetMapping
+    public ResponseEntity<@NonNull ApiResponse<List<BookEntity>>> getAllBooks() {
+        var response = bookService.getAllBooks();
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }
