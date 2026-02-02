@@ -48,4 +48,12 @@ public class BookController {
         var response = bookService.getAllBooks();
         return ResponseEntity.ok(ApiResponse.success(response));
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<@NonNull ApiResponse<GetBookResponse>> getBookById(
+            @PathVariable Long id
+    ) {
+        var response = bookService.getBookById(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 }

@@ -50,4 +50,11 @@ public class BookService {
     public List<BookEntity> getAllBooks() {
         return bookRepository.findAll();
     }
+
+    public GetBookResponse getBookById(Long id) {
+        BookEntity book = bookRepository.findById(id.intValue())
+                .orElseThrow(BookNotFoundException::new);
+
+        return bookMapper.toGetBookResponse(book);
+    }
 }

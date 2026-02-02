@@ -64,4 +64,16 @@ public class BookMapper {
                 .description(bookEntity.getDescription())
                 .build();
     }
+
+    public GetBookResponse toGetBookResponse(BookEntity bookEntity) {
+        return GetBookResponse.builder()
+                .id(bookEntity.getId())
+                .title(bookEntity.getTitle())
+                .author(bookEntity.getAuthor())
+                .publicationYear(bookEntity.getPublicationYear())
+                .genre(bookEntity.getGenre())
+                .available(bookEntity.isAvailable())
+                .description(bookEntity.getDescription())
+                .build();
+    }
 }
