@@ -57,4 +57,24 @@ public class BookService {
 
         return bookMapper.toGetBookResponse(book);
     }
+
+    public UpdateBookResponse deactivateBookWithId(Long id) {
+        BookEntity book = bookRepository.findById(id.intValue())
+                .orElseThrow(BookNotFoundException::new);
+
+        book.setAvailable(false);
+        bookRepository.save(book);
+
+        return bookMapper.toUpdateBookResponse(book);
+    }
+
+    public UpdateBookResponse activateBookWithId(Long id) {
+        BookEntity book = bookRepository.findById(id.intValue())
+                .orElseThrow(BookNotFoundException::new);
+
+        book.setAvailable(true);
+        bookRepository.save(book);
+
+        return bookMapper.toUpdateBookResponse(book);
+    }
 }

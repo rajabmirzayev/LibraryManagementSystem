@@ -56,4 +56,20 @@ public class BookController {
         var response = bookService.getBookById(id);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
+
+    @PatchMapping("/{id}/deactivate")
+    public ResponseEntity<@NonNull ApiResponse<UpdateBookResponse>> deactivateBookById(
+            @PathVariable Long id
+    ) {
+        var response = bookService.deactivateBookWithId(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @PatchMapping("/{id}/activate")
+    public ResponseEntity<@NonNull ApiResponse<UpdateBookResponse>> activateBookById(
+            @PathVariable Long id
+    ) {
+        var response = bookService.activateBookWithId(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 }
