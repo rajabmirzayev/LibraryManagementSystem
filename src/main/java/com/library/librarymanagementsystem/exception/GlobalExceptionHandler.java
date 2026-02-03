@@ -42,4 +42,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(ApiResponse.alreadyExistError(exception));
     }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> userNotFoundException(UserNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.userNotFoundError(exception));
+    }
 }

@@ -2,6 +2,7 @@ package com.library.librarymanagementsystem.mapper;
 
 import com.library.librarymanagementsystem.dto.user.CreateUserRequest;
 import com.library.librarymanagementsystem.dto.user.CreateUserResponse;
+import com.library.librarymanagementsystem.dto.user.DeleteUserResponse;
 import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.util.enums.Role;
 import org.springframework.stereotype.Component;
@@ -36,6 +37,20 @@ public class UserMapper {
                 .reservationCount(userEntity.getReservationCount())
                 .registrationDate(LocalDate.now())
                 .active(userEntity.isActive())
+                .build();
+    }
+
+    public DeleteUserResponse toDeleteUserResponse(UserEntity userEntity) {
+        return DeleteUserResponse.builder()
+                .id(userEntity.getId())
+                .firstName(userEntity.getFirstName())
+                .lastName(userEntity.getLastName())
+                .email(userEntity.getEmail())
+                .password(userEntity.getPassword())
+                .phoneNumber(userEntity.getPhoneNumber())
+                .role(userEntity.getRole())
+                .reservationCount(userEntity.getReservationCount())
+                .registrationDate(LocalDate.now())
                 .build();
     }
 }
