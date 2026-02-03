@@ -75,6 +75,28 @@ public class UserService {
         return userMapper.toGetUserResponse(user);
     }
 
+    public UpdateUserResponse deactivateUser(Long id) {
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(UserNotFoundException::new);
+
+        user.setActive(false);
+
+        userRepository.save(user);
+
+        return userMapper.toUpdateUserResponse(user);
+    }
+
+    public UpdateUserResponse activateUser(Long id) {
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(UserNotFoundException::new);
+
+        user.setActive(true);
+
+        userRepository.save(user);
+
+        return userMapper.toUpdateUserResponse(user);
+    }
+
     public void checkIfEmailExists(String email) {
         userRepository.findByEmail(email)
                 .ifPresent(user -> {

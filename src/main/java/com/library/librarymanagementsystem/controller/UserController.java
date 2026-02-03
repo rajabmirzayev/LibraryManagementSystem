@@ -56,4 +56,20 @@ public class UserController {
         var response = userService.getUserById(id);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
+
+    @PatchMapping("/{id}/deactivate")
+    public ResponseEntity<@NonNull ApiResponse<UpdateUserResponse>> deactivateUser(
+            @PathVariable Long id
+    ) {
+        var response = userService.deactivateUser(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @PatchMapping("/{id}/activate")
+    public ResponseEntity<@NonNull ApiResponse<UpdateUserResponse>> activateUser(
+            @PathVariable Long id
+    ) {
+        var response = userService.activateUser(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 }
