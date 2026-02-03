@@ -68,6 +68,13 @@ public class UserService {
                 .toList();
     }
 
+    public GetUserResponse getUserById(Long id) {
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(UserNotFoundException::new);
+
+        return userMapper.toGetUserResponse(user);
+    }
+
     public void checkIfEmailExists(String email) {
         userRepository.findByEmail(email)
                 .ifPresent(user -> {
