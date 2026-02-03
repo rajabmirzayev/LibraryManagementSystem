@@ -9,6 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<@NonNull UserEntity, @NonNull Long> {
+    Optional<UserEntity> findById(Long id);
     Optional<UserEntity> findByEmail(String email);
     Optional<UserEntity> findByPhoneNumber(String phone);
 }

@@ -10,4 +10,9 @@ public class Constant {
     public static final String PHONE_NUMBER_EXIST_MSG = "Phone number already exists!";
     public static final String SUCCESS_MSG = "Successfully Completed!";
     public static final String VALIDATION_ERROR_MSG = "Validation error!";
+
+    public static final String VALIDATION_ERROR_CODE = "VLT_001";
+    public static final String BOOK_NOT_FOUND_ERROR_CODE = "BK_004";
+    public static final String USER_ALREADY_EXIST_ERROR_CODE = "USR_001";
+    public static final String USER_NOT_FOUND_ERROR_CODE = "USR_004";
 }

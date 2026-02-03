@@ -27,7 +27,7 @@ public class BookService {
     }
 
     public DeleteBookResponse deleteBook(Long id) {
-        BookEntity book = bookRepository.findById(id.intValue())
+        BookEntity book = bookRepository.findById(id)
                 .orElseThrow(BookNotFoundException::new);
 
         bookRepository.delete(book);
@@ -36,7 +36,7 @@ public class BookService {
     }
 
     public UpdateBookResponse updateBook(Long id, UpdateBookRequest updateBookRequest) {
-        BookEntity book = bookRepository.findById(id.intValue())
+        BookEntity book = bookRepository.findById(id)
                 .orElseThrow(BookNotFoundException::new);
 
         BookEntity updatedBook = bookMapper.toBookEntity(updateBookRequest);
@@ -52,14 +52,14 @@ public class BookService {
     }
 
     public GetBookResponse getBookById(Long id) {
-        BookEntity book = bookRepository.findById(id.intValue())
+        BookEntity book = bookRepository.findById(id)
                 .orElseThrow(BookNotFoundException::new);
 
         return bookMapper.toGetBookResponse(book);
     }
 
     public UpdateBookResponse deactivateBookWithId(Long id) {
-        BookEntity book = bookRepository.findById(id.intValue())
+        BookEntity book = bookRepository.findById(id)
                 .orElseThrow(BookNotFoundException::new);
 
         book.setAvailable(false);
@@ -69,7 +69,7 @@ public class BookService {
     }
 
     public UpdateBookResponse activateBookWithId(Long id) {
-        BookEntity book = bookRepository.findById(id.intValue())
+        BookEntity book = bookRepository.findById(id)
                 .orElseThrow(BookNotFoundException::new);
 
         book.setAvailable(true);

@@ -3,8 +3,7 @@ package com.library.librarymanagementsystem.dto;
 import lombok.Builder;
 import lombok.Getter;
 
-import static com.library.librarymanagementsystem.util.constant.Constant.SUCCESS_MSG;
-import static com.library.librarymanagementsystem.util.constant.Constant.VALIDATION_ERROR_MSG;
+import static com.library.librarymanagementsystem.util.constant.Constant.*;
 
 @Getter
 @Builder
@@ -27,7 +26,7 @@ public class ApiResponse<T> {
         return ApiResponse.<T>builder()
                 .success(false)
                 .message(VALIDATION_ERROR_MSG)
-                .errorCode("VLT_001")
+                .errorCode(VALIDATION_ERROR_CODE)
                 .data(data)
                 .build();
     }
@@ -36,7 +35,7 @@ public class ApiResponse<T> {
         return ApiResponse.<T>builder()
                 .success(false)
                 .message(exception.getMessage())
-                .errorCode("BK_004")
+                .errorCode(BOOK_NOT_FOUND_ERROR_CODE)
                 .data(null)
                 .build();
     }
@@ -45,7 +44,7 @@ public class ApiResponse<T> {
         return ApiResponse.<T>builder()
                 .success(false)
                 .message(exception.getMessage())
-                .errorCode("USR_001")
+                .errorCode(USER_ALREADY_EXIST_ERROR_CODE)
                 .data(null)
                 .build();
     }
@@ -54,7 +53,7 @@ public class ApiResponse<T> {
         return ApiResponse.<T>builder()
                 .success(false)
                 .message(exception.getMessage())
-                .errorCode("USR_004")
+                .errorCode(USER_NOT_FOUND_ERROR_CODE)
                 .data(null)
                 .build();
     }
