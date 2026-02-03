@@ -10,6 +10,8 @@ import com.library.librarymanagementsystem.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserService {
@@ -56,6 +58,14 @@ public class UserService {
         userRepository.save(user);
 
         return userMapper.toUpdateUserResponse(user);
+    }
+
+    public List<GetUserResponse> getAllUsers() {
+        List<UserEntity> users = userRepository.findAll();
+
+        return users.stream()
+                .map(userMapper::toGetUserResponse)
+                .toList();
     }
 
     public void checkIfEmailExists(String email) {

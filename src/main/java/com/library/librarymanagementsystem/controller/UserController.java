@@ -2,12 +2,15 @@ package com.library.librarymanagementsystem.controller;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
 import com.library.librarymanagementsystem.dto.user.*;
+import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.service.UserService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/user")
@@ -37,6 +40,12 @@ public class UserController {
             @Valid @RequestBody UpdateUserRequest updateUserRequest
     ) {
         var response = userService.updateUser(id, updateUserRequest);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @GetMapping
+    public ResponseEntity<@NonNull ApiResponse<List<GetUserResponse>>> getAllUsers() {
+        var response = userService.getAllUsers();
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }
