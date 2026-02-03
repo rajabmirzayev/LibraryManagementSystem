@@ -21,11 +21,25 @@ public class GlobalExceptionHandler {
             errorMap.put(fieldError.getField(), fieldError.getDefaultMessage());
         });
 
-        return ResponseEntity.badRequest().body(ApiResponse.validationError(errorMap));
+        return ResponseEntity.badRequest()
+                .body(ApiResponse.validationError(errorMap));
     }
 
     @ExceptionHandler(BookNotFoundException.class)
     public ResponseEntity<@NonNull ApiResponse<?>> bookNotFoundException(BookNotFoundException exception) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.bookNotFoundError(exception));
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.bookNotFoundError(exception));
+    }
+
+    @ExceptionHandler(EmailAlreadyExistException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> emailAlreadyExistException(EmailAlreadyExistException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiResponse.alreadyExistError(exception));
+    }
+
+    @ExceptionHandler(PhoneNumberAlreadyExistException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> phoneNumberAlreadyExistException(PhoneNumberAlreadyExistException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiResponse.alreadyExistError(exception));
     }
 }

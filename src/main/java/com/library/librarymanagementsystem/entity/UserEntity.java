@@ -23,6 +23,8 @@ public class UserEntity {
     String email;
     String password;
     String phoneNumber;
+
+    @Enumerated(EnumType.STRING)
     Role role;
     int reservationCount;
     LocalDate registrationDate;

@@ -1,0 +1,41 @@
+package com.library.librarymanagementsystem.mapper;
+
+import com.library.librarymanagementsystem.dto.user.CreateUserRequest;
+import com.library.librarymanagementsystem.dto.user.CreateUserResponse;
+import com.library.librarymanagementsystem.entity.UserEntity;
+import com.library.librarymanagementsystem.util.enums.Role;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+
+@Component
+public class UserMapper {
+    public UserEntity toUserEntity(CreateUserRequest createUserRequest) {
+        return UserEntity.builder()
+                .firstName(createUserRequest.getFirstName())
+                .lastName(createUserRequest.getLastName())
+                .email(createUserRequest.getEmail())
+                .password(createUserRequest.getPassword())
+                .phoneNumber(createUserRequest.getPhoneNumber())
+                .role(Role.GUEST)
+                .reservationCount(0)
+                .registrationDate(LocalDate.now())
+                .active(true)
+                .build();
+    }
+
+    public CreateUserResponse toCreateUserResponse(UserEntity userEntity) {
+        return CreateUserResponse.builder()
+                .id(userEntity.getId())
+                .firstName(userEntity.getFirstName())
+                .lastName(userEntity.getLastName())
+                .email(userEntity.getEmail())
+                .password(userEntity.getPassword())
+                .phoneNumber(userEntity.getPhoneNumber())
+                .role(userEntity.getRole())
+                .reservationCount(userEntity.getReservationCount())
+                .registrationDate(LocalDate.now())
+                .active(userEntity.isActive())
+                .build();
+    }
+}

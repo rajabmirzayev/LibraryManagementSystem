@@ -4,7 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 import static com.library.librarymanagementsystem.util.constant.Constant.SUCCESS_MESSAGE;
-import static com.library.librarymanagementsystem.util.constant.Constant.VALIDATION_MESSAGE;
+import static com.library.librarymanagementsystem.util.constant.Constant.VALIDATION_ERROR_MESSAGE;
 
 @Getter
 @Builder
@@ -26,7 +26,7 @@ public class ApiResponse<T> {
     public static <T> ApiResponse<T> validationError(T data) {
         return ApiResponse.<T>builder()
                 .success(false)
-                .message(VALIDATION_MESSAGE)
+                .message(VALIDATION_ERROR_MESSAGE)
                 .errorCode("VLT_001")
                 .data(data)
                 .build();
@@ -38,6 +38,14 @@ public class ApiResponse<T> {
                 .message(exception.getMessage())
                 .errorCode("BK_004")
                 .data(null)
+                .build();
+    }
+
+    public static <T> ApiResponse<T> alreadyExistError(Exception exception) {
+        return ApiResponse.<T>builder()
+                .success(false)
+                .message(exception.getMessage())
+                .errorCode("USR_001")
                 .build();
     }
 }
