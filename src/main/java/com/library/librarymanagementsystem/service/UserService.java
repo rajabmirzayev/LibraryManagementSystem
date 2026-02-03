@@ -7,6 +7,7 @@ import com.library.librarymanagementsystem.exception.PhoneNumberAlreadyExistExce
 import com.library.librarymanagementsystem.exception.UserNotFoundException;
 import com.library.librarymanagementsystem.mapper.UserMapper;
 import com.library.librarymanagementsystem.repository.UserRepository;
+import com.library.librarymanagementsystem.util.enums.Role;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -91,6 +92,17 @@ public class UserService {
                 .orElseThrow(UserNotFoundException::new);
 
         user.setActive(true);
+
+        userRepository.save(user);
+
+        return userMapper.toUpdateUserResponse(user);
+    }
+
+    public UpdateUserResponse changeUserRole(Long id, Role role) {
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(UserNotFoundException::new);
+
+        user.setRole(role);
 
         userRepository.save(user);
 

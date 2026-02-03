@@ -4,6 +4,7 @@ import com.library.librarymanagementsystem.dto.ApiResponse;
 import com.library.librarymanagementsystem.dto.user.*;
 import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.service.UserService;
+import com.library.librarymanagementsystem.util.enums.Role;
 import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -70,6 +71,15 @@ public class UserController {
             @PathVariable Long id
     ) {
         var response = userService.activateUser(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<@NonNull ApiResponse<UpdateUserResponse>> updateRole(
+            @PathVariable Long id,
+            @RequestParam Role role
+    ) {
+        var response = userService.changeUserRole(id, role);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }
