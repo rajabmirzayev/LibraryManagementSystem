@@ -1,8 +1,6 @@
 package com.library.librarymanagementsystem.service;
 
-import com.library.librarymanagementsystem.dto.user.CreateUserRequest;
-import com.library.librarymanagementsystem.dto.user.CreateUserResponse;
-import com.library.librarymanagementsystem.dto.user.DeleteUserResponse;
+import com.library.librarymanagementsystem.dto.user.*;
 import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.exception.EmailAlreadyExistException;
 import com.library.librarymanagementsystem.exception.PhoneNumberAlreadyExistException;
@@ -36,6 +34,28 @@ public class UserService {
         userRepository.delete(user);
 
         return userMapper.toDeleteUserResponse(user);
+    }
+
+    public UpdateUserResponse updateUser(
+            Long id,
+            UpdateUserRequest updateUserRequest
+    ) {
+        checkIfEmailExists(updateUserRequest.getEmail());
+        checkIfPhoneNumberExists(updateUserRequest.getPhoneNumber());
+
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(UserNotFoundException::new);
+
+        user.setFirstName(updateUserRequest.getFirstName());
+        user.setLastName(updateUserRequest.getLastName());
+        user.setEmail(updateUserRequest.getEmail());
+        user.setPhoneNumber(updateUserRequest.getPhoneNumber());
+        user.setPassword(updateUserRequest.getPassword());
+        user.setActive(updateUserRequest.getActive());
+
+        userRepository.save(user);
+
+        return userMapper.toUpdateUserResponse(user);
     }
 
     public void checkIfEmailExists(String email) {

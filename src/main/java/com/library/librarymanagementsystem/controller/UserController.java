@@ -1,9 +1,7 @@
 package com.library.librarymanagementsystem.controller;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
-import com.library.librarymanagementsystem.dto.user.CreateUserRequest;
-import com.library.librarymanagementsystem.dto.user.CreateUserResponse;
-import com.library.librarymanagementsystem.dto.user.DeleteUserResponse;
+import com.library.librarymanagementsystem.dto.user.*;
 import com.library.librarymanagementsystem.service.UserService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
@@ -30,6 +28,15 @@ public class UserController {
             @PathVariable Long id
     ) {
         var response = userService.deleteUser(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<@NonNull ApiResponse<UpdateUserResponse>> updateUser(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateUserRequest updateUserRequest
+    ) {
+        var response = userService.updateUser(id, updateUserRequest);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }
