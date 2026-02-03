@@ -47,8 +47,12 @@ public class BookService {
         return bookMapper.toUpdateBookResponse(updatedBook);
     }
 
-    public List<BookEntity> getAllBooks() {
-        return bookRepository.findAll();
+    public List<GetBookResponse> getAllBooks() {
+        List<BookEntity> books = bookRepository.findAll();
+
+        return books.stream()
+                .map(bookMapper::toGetBookResponse)
+                .toList();
     }
 
     public GetBookResponse getBookById(Long id) {

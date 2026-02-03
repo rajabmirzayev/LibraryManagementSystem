@@ -44,7 +44,7 @@ public class BookController {
     }
 
     @GetMapping
-    public ResponseEntity<@NonNull ApiResponse<List<BookEntity>>> getAllBooks() {
+    public ResponseEntity<@NonNull ApiResponse<List<GetBookResponse>>> getAllBooks() {
         var response = bookService.getAllBooks();
         return ResponseEntity.ok(ApiResponse.success(response));
     }
