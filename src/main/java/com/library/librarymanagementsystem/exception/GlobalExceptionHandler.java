@@ -43,6 +43,12 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.alreadyExistError(exception));
     }
 
+    @ExceptionHandler(UsernameAlreadyExistException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> usernameAlreadyExistException(UsernameAlreadyExistException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiResponse.alreadyExistError(exception));
+    }
+
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<@NonNull ApiResponse<?>> userNotFoundException(UserNotFoundException exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -60,4 +66,5 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiResponse.bookIsNotActive(exception));
     }
+
 }

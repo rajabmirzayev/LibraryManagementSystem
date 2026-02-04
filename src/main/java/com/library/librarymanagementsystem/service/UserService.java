@@ -5,6 +5,7 @@ import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.exception.EmailAlreadyExistException;
 import com.library.librarymanagementsystem.exception.PhoneNumberAlreadyExistException;
 import com.library.librarymanagementsystem.exception.UserNotFoundException;
+import com.library.librarymanagementsystem.exception.UsernameAlreadyExistException;
 import com.library.librarymanagementsystem.mapper.UserMapper;
 import com.library.librarymanagementsystem.repository.UserRepository;
 import com.library.librarymanagementsystem.util.enums.Role;
@@ -22,10 +23,22 @@ public class UserService {
     public CreateUserResponse createUser(
             CreateUserRequest createUserRequest
     ) {
-        checkIfEmailExists(createUserRequest.getEmail());
-        checkIfPhoneNumberExists(createUserRequest.getPhoneNumber());
-
         UserEntity user = userMapper.toUserEntity(createUserRequest);
+
+        userRepository.findByEmail(createUserRequest.getEmail())
+                .ifPresent(u -> {
+                    throw new EmailAlreadyExistException();
+                });
+
+        userRepository.findByPhoneNumber(createUserRequest.getPhoneNumber())
+                .ifPresent(u -> {
+                    throw new PhoneNumberAlreadyExistException();
+                });
+
+        userRepository.findByUsername(createUserRequest.getPhoneNumber())
+                .ifPresent(u -> {
+                    throw new UsernameAlreadyExistException();
+                });
 
         userRepository.save(user);
 
@@ -43,14 +56,33 @@ public class UserService {
             Long id,
             UpdateUserRequest updateUserRequest
     ) {
-        checkIfEmailExists(updateUserRequest.getEmail());
-        checkIfPhoneNumberExists(updateUserRequest.getPhoneNumber());
+        userRepository.findByEmail(updateUserRequest.getEmail())
+                .ifPresent(u -> {
+                    if (!u.getId().equals(id)) {
+                        throw new EmailAlreadyExistException();
+                    }
+                });
+
+        userRepository.findByPhoneNumber(updateUserRequest.getPhoneNumber())
+                .ifPresent(u -> {
+                    if (!u.getId().equals(id)) {
+                        throw new PhoneNumberAlreadyExistException();
+                    }
+                });
+
+        userRepository.findByUsername(updateUserRequest.getPhoneNumber())
+                .ifPresent(u -> {
+                    if (!u.getId().equals(id)) {
+                        throw new UsernameAlreadyExistException();
+                    }
+                });
 
         UserEntity user = userRepository.findById(id)
                 .orElseThrow(UserNotFoundException::new);
 
         user.setFirstName(updateUserRequest.getFirstName());
         user.setLastName(updateUserRequest.getLastName());
+        user.setUsername(updateUserRequest.getUsername());
         user.setEmail(updateUserRequest.getEmail());
         user.setPhoneNumber(updateUserRequest.getPhoneNumber());
         user.setPassword(updateUserRequest.getPassword());
@@ -107,19 +139,5 @@ public class UserService {
         userRepository.save(user);
 
         return userMapper.toUpdateUserResponse(user);
-    }
-
-    public void checkIfEmailExists(String email) {
-        userRepository.findByEmail(email)
-                .ifPresent(user -> {
-                    throw new EmailAlreadyExistException();
-                });
-    }
-
-    public void checkIfPhoneNumberExists(String phoneNumber) {
-        userRepository.findByPhoneNumber(phoneNumber)
-                .ifPresent(user -> {
-                    throw new PhoneNumberAlreadyExistException();
-                });
     }
 }

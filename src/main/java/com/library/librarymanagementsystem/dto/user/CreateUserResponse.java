@@ -20,6 +20,7 @@ public class CreateUserResponse {
     Long id;
     String firstName;
     String lastName;
+    String username;
     String email;
     String password;
     String phoneNumber;

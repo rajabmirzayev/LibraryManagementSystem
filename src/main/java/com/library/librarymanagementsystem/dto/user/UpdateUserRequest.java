@@ -19,6 +19,11 @@ public class UpdateUserRequest {
     @Pattern(regexp = "^[a-zA-Z]+$", message = "You can only enter uppercase and lowercase letters for Last Name")
     String lastName;
 
+    @NotBlank(message = "Username must not be blank")
+    @Size(min = 3, max = 30, message = "Username must be between 3 and 30 characters")
+    @Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Username can only contain letters and numbers")
+    String username;
+
     @NotBlank(message = "Email must not be blank")
     @Email(message = "Please enter a valid email")
     @Size(min = 5, max = 254, message = "Email must be between 5 and 254 characters")

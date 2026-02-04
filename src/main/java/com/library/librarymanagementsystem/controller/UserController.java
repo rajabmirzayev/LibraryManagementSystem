@@ -2,7 +2,6 @@ package com.library.librarymanagementsystem.controller;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
 import com.library.librarymanagementsystem.dto.user.*;
-import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.service.UserService;
 import com.library.librarymanagementsystem.util.enums.Role;
 import jakarta.validation.Valid;

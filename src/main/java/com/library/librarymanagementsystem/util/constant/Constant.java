@@ -10,6 +10,7 @@ public class Constant {
     public static final String USER_NOT_ACTIVE_MSG = "User is not active!";
     public static final String EMAIL_EXIST_MSG = "Email already exists!";
     public static final String PHONE_NUMBER_EXIST_MSG = "Phone number already exists!";
+    public static final String USERNAME_EXIST_MSG = "Username already exists!";
     public static final String SUCCESS_MSG = "Successfully Completed!";
     public static final String VALIDATION_ERROR_MSG = "Validation error!";
 
