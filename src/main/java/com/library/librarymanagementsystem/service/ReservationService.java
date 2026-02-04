@@ -3,6 +3,7 @@ package com.library.librarymanagementsystem.service;
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationRequest;
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationResponse;
 import com.library.librarymanagementsystem.dto.reservation.DeleteReservationResponse;
+import com.library.librarymanagementsystem.dto.reservation.GetReservationResponse;
 import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.entity.ReservationEntity;
 import com.library.librarymanagementsystem.entity.UserEntity;
@@ -13,6 +14,8 @@ import com.library.librarymanagementsystem.mapper.ReservationMapper;
 import com.library.librarymanagementsystem.repository.ReservationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -49,6 +52,14 @@ public class ReservationService {
         );
 
         return reservationMapper.toDeleteReservationResponse(reservation);
+    }
+
+    public List<GetReservationResponse> getAllReservations() {
+        List<ReservationEntity> reservations = reservationRepository.findAll();
+
+        return reservations.stream()
+                .map(reservationMapper::toGetReservationResponse)
+                .toList();
     }
 
     private void validateUser(UserEntity userEntity) {

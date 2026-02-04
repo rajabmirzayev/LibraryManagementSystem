@@ -4,12 +4,15 @@ import com.library.librarymanagementsystem.dto.ApiResponse;
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationRequest;
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationResponse;
 import com.library.librarymanagementsystem.dto.reservation.DeleteReservationResponse;
+import com.library.librarymanagementsystem.dto.reservation.GetReservationResponse;
 import com.library.librarymanagementsystem.service.ReservationService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservation")
@@ -30,6 +33,13 @@ public class ReservationController {
             @PathVariable Long id
     ) {
         var response = reservationService.deleteReservation(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @GetMapping
+    public ResponseEntity<@NonNull ApiResponse<List<GetReservationResponse>>> getAllReservations()
+    {
+        var response = reservationService.getAllReservations();
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }
