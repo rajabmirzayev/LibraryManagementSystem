@@ -62,6 +62,13 @@ public class ReservationService {
                 .toList();
     }
 
+    public GetReservationResponse getReservationById(Long id) {
+        ReservationEntity reservation = reservationRepository.findById(id)
+                .orElseThrow(ReservationNotFoundException::new);
+
+        return reservationMapper.toGetReservationResponse(reservation);
+    }
+
     private void validateUser(UserEntity userEntity) {
         if (!userEntity.isActive()) {  // check user is active
             throw new UserIsNotActiveException();

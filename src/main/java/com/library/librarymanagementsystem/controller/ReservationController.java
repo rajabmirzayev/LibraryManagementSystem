@@ -37,9 +37,16 @@ public class ReservationController {
     }
 
     @GetMapping
-    public ResponseEntity<@NonNull ApiResponse<List<GetReservationResponse>>> getAllReservations()
-    {
+    public ResponseEntity<@NonNull ApiResponse<List<GetReservationResponse>>> getAllReservations() {
         var response = reservationService.getAllReservations();
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<@NonNull ApiResponse<GetReservationResponse>> getReservationById(
+            @PathVariable Long id
+    ) {
+        var response = reservationService.getReservationById(id);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 }
