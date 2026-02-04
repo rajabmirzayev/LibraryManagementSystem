@@ -22,4 +22,5 @@ public class GetBookResponse {
     Genre genre;
     boolean available;
     String description;
+    Integer stock;
 }

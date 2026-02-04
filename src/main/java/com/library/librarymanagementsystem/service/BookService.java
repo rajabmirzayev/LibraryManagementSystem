@@ -81,4 +81,15 @@ public class BookService {
 
         return bookMapper.toUpdateBookResponse(book);
     }
+
+    public BookEntity reserveBook(BookEntity bookEntity) {
+        bookEntity.setStock(bookEntity.getStock() - 1);
+
+        if (bookEntity.getStock() == 0) {
+            bookEntity.setAvailable(false);
+        }
+        bookRepository.save(bookEntity);
+
+        return bookEntity;
+    }
 }

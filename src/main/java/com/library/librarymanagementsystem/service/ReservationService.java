@@ -2,7 +2,9 @@ package com.library.librarymanagementsystem.service;
 
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationRequest;
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationResponse;
+import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.entity.ReservationEntity;
+import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.exception.BookIsNotAvailableException;
 import com.library.librarymanagementsystem.exception.UserIsNotActiveException;
 import com.library.librarymanagementsystem.mapper.ReservationMapper;
@@ -15,22 +17,34 @@ import org.springframework.stereotype.Service;
 public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final ReservationMapper reservationMapper;
+    private final BookService bookService;
 
     public CreateReservationResponse createReservation(
             CreateReservationRequest createReservationRequest
     ) {
         ReservationEntity reservationEntity = reservationMapper.toReservationEntity(createReservationRequest);
 
-        if (!reservationEntity.getUser().isActive()) {
-            throw new UserIsNotActiveException();
-        }
+        validateUser(reservationEntity.getUser());
+        validateBook(reservationEntity.getBook());
 
-        if (!reservationEntity.getBook().isAvailable()) {
-            throw new BookIsNotAvailableException();
-        }
+        BookEntity bookEntity = reservationEntity.getBook(); // get reserved book
 
-        reservationRepository.save(reservationEntity);
+        reservationEntity.setBook(bookService.reserveBook(bookEntity)); // update reserved book
+
+        reservationRepository.save(reservationEntity); // save reservation
 
         return reservationMapper.toCreateReservationResponse(reservationEntity);
+    }
+
+    private void validateUser(UserEntity userEntity) {
+        if (!userEntity.isActive()) {  // check user is active
+            throw new UserIsNotActiveException();
+        }
+    }
+
+    private void validateBook(BookEntity bookEntity) {
+        if (!bookEntity.isAvailable()) { // check book is active
+            throw new BookIsNotAvailableException();
+        }
     }
 }

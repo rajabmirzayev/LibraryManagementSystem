@@ -21,4 +21,5 @@ public class DeleteBookResponse {
     Integer publicationYear;
     Genre genre;
     String description;
+    Integer stock;
 }

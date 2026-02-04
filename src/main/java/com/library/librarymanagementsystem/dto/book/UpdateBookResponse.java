@@ -22,4 +22,5 @@ public class UpdateBookResponse {
     Genre genre;
     boolean available;
     String description;
+    Integer stock;
 }

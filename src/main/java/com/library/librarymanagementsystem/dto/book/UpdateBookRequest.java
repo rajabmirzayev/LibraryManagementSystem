@@ -32,4 +32,8 @@ public class UpdateBookRequest {
 
     @Size(max = 300, message = "Description must be between 0 and 300 characters")
     String description;
+
+    @Min(0)
+    @NotNull
+    Integer stock;
 }

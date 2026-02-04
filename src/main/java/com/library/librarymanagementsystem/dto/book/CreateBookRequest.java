@@ -29,4 +29,8 @@ public class CreateBookRequest {
 
     @Size(max = 300, message = "Description must be between 0 and 300 characters")
     String description;
+
+    @Min(value = 0, message = "Stock must be minimum 0")
+    @NotNull(message = "Stock must not be null")
+    Integer stock;
 }

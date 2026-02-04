@@ -22,4 +22,5 @@ public class BookEntity {
     Genre genre;
     boolean available;
     String description;
+    int stock;
 }

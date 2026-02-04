@@ -22,4 +22,5 @@ public class CreateBookResponse {
     Genre genre;
     boolean available;
     String description;
+    Integer stock;
 }

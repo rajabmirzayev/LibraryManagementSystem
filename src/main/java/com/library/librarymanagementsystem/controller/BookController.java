@@ -2,7 +2,6 @@ package com.library.librarymanagementsystem.controller;
 
 import com.library.librarymanagementsystem.dto.ApiResponse;
 import com.library.librarymanagementsystem.dto.book.*;
-import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.service.BookService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
