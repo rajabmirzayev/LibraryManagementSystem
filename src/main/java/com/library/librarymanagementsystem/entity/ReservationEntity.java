@@ -6,10 +6,9 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "reservation_table")
+@Table(name = "reservation_entity")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -21,13 +20,15 @@ public class ReservationEntity {
     Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", referencedColumnName = "id")
     UserEntity user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id")
+    @JoinColumn(name = "book_id", referencedColumnName = "id")
     BookEntity book;
-    LocalDateTime reservationDate;
+    LocalDate reservationDate;
     LocalDate dueDate;
+
+    @Enumerated(EnumType.STRING)
     ReservationStatus reservationStatus;
 }

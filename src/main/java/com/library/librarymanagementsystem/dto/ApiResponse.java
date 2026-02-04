@@ -31,6 +31,15 @@ public class ApiResponse<T> {
                 .build();
     }
 
+    public static <T> ApiResponse<T> bookIsNotActive(Exception exception) {
+        return ApiResponse.<T>builder()
+                .success(false)
+                .message(exception.getMessage())
+                .errorCode(BOOK_NOT_AVAILABLE_ERROR_CODE)
+                .data(null)
+                .build();
+    }
+
     public static <T> ApiResponse<T> bookNotFoundError(Exception exception) {
         return ApiResponse.<T>builder()
                 .success(false)
@@ -45,6 +54,15 @@ public class ApiResponse<T> {
                 .success(false)
                 .message(exception.getMessage())
                 .errorCode(USER_ALREADY_EXIST_ERROR_CODE)
+                .data(null)
+                .build();
+    }
+
+    public static <T> ApiResponse<T> userIsNotActiveError(Exception exception) {
+        return ApiResponse.<T>builder()
+                .success(false)
+                .message(exception.getMessage())
+                .errorCode(USER_NOT_ACTIVE_ERROR_CODE)
                 .data(null)
                 .build();
     }

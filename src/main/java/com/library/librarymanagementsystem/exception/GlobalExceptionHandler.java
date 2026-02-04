@@ -48,4 +48,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.userNotFoundError(exception));
     }
+
+    @ExceptionHandler(UserIsNotActiveException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> userIsNotActiveException(UserIsNotActiveException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.userIsNotActiveError(exception));
+    }
+
+    @ExceptionHandler(BookIsNotAvailableException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> bookIsNotAvailableException(BookIsNotAvailableException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.bookIsNotActive(exception));
+    }
 }
