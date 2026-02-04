@@ -1,9 +1,6 @@
 package com.library.librarymanagementsystem.service;
 
-import com.library.librarymanagementsystem.dto.reservation.CreateReservationRequest;
-import com.library.librarymanagementsystem.dto.reservation.CreateReservationResponse;
-import com.library.librarymanagementsystem.dto.reservation.DeleteReservationResponse;
-import com.library.librarymanagementsystem.dto.reservation.GetReservationResponse;
+import com.library.librarymanagementsystem.dto.reservation.*;
 import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.entity.ReservationEntity;
 import com.library.librarymanagementsystem.entity.UserEntity;
@@ -12,6 +9,7 @@ import com.library.librarymanagementsystem.exception.ReservationNotFoundExceptio
 import com.library.librarymanagementsystem.exception.UserIsNotActiveException;
 import com.library.librarymanagementsystem.mapper.ReservationMapper;
 import com.library.librarymanagementsystem.repository.ReservationRepository;
+import com.library.librarymanagementsystem.util.enums.ReservationStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -67,6 +65,19 @@ public class ReservationService {
                 .orElseThrow(ReservationNotFoundException::new);
 
         return reservationMapper.toGetReservationResponse(reservation);
+    }
+
+    public UpdateReservationResponse updateReservationStatus(
+            Long id,
+            ReservationStatus reservationStatus
+    ) {
+        ReservationEntity reservation = reservationRepository.findById(id)
+                .orElseThrow(ReservationNotFoundException::new);
+
+        reservation.setReservationStatus(reservationStatus);
+        reservationRepository.save(reservation);
+
+        return reservationMapper.toUpdateReservationResponse(reservation);
     }
 
     private void validateUser(UserEntity userEntity) {

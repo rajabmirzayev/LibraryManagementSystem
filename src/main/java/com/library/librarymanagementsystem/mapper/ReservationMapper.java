@@ -1,9 +1,6 @@
 package com.library.librarymanagementsystem.mapper;
 
-import com.library.librarymanagementsystem.dto.reservation.CreateReservationRequest;
-import com.library.librarymanagementsystem.dto.reservation.CreateReservationResponse;
-import com.library.librarymanagementsystem.dto.reservation.DeleteReservationResponse;
-import com.library.librarymanagementsystem.dto.reservation.GetReservationResponse;
+import com.library.librarymanagementsystem.dto.reservation.*;
 import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.entity.ReservationEntity;
 import com.library.librarymanagementsystem.entity.UserEntity;
@@ -69,6 +66,19 @@ public class ReservationMapper {
             ReservationEntity reservationEntity
     ) {
         return GetReservationResponse.builder()
+                .id(reservationEntity.getId())
+                .user(reservationEntity.getUser())
+                .book(reservationEntity.getBook())
+                .reservationDate(reservationEntity.getReservationDate())
+                .dueDate(reservationEntity.getReservationDate().plusMonths(1))
+                .reservationStatus(reservationEntity.getReservationStatus())
+                .build();
+    }
+
+    public UpdateReservationResponse toUpdateReservationResponse(
+            ReservationEntity reservationEntity
+    ) {
+        return UpdateReservationResponse.builder()
                 .id(reservationEntity.getId())
                 .user(reservationEntity.getUser())
                 .book(reservationEntity.getBook())
