@@ -75,4 +75,13 @@ public class ApiResponse<T> {
                 .data(null)
                 .build();
     }
+
+    public static <T> ApiResponse<T> reservationNotFoundError(Exception exception) {
+        return ApiResponse.<T>builder()
+                .success(false)
+                .message(exception.getMessage())
+                .errorCode(RESERVATION_NOT_FOUND_ERROR_CODE)
+                .data(null)
+                .build();
+    }
 }

@@ -67,4 +67,9 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.bookIsNotActive(exception));
     }
 
+    @ExceptionHandler(ReservationNotFoundException.class)
+    public ResponseEntity<@NonNull ApiResponse<?>> reservationNotFoundException(ReservationNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.reservationNotFoundError(exception));
+    }
 }

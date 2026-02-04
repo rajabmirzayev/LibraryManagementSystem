@@ -2,10 +2,12 @@ package com.library.librarymanagementsystem.service;
 
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationRequest;
 import com.library.librarymanagementsystem.dto.reservation.CreateReservationResponse;
+import com.library.librarymanagementsystem.dto.reservation.DeleteReservationResponse;
 import com.library.librarymanagementsystem.entity.BookEntity;
 import com.library.librarymanagementsystem.entity.ReservationEntity;
 import com.library.librarymanagementsystem.entity.UserEntity;
 import com.library.librarymanagementsystem.exception.BookIsNotAvailableException;
+import com.library.librarymanagementsystem.exception.ReservationNotFoundException;
 import com.library.librarymanagementsystem.exception.UserIsNotActiveException;
 import com.library.librarymanagementsystem.mapper.ReservationMapper;
 import com.library.librarymanagementsystem.repository.ReservationRepository;
@@ -34,6 +36,19 @@ public class ReservationService {
         reservationRepository.save(reservationEntity); // save reservation
 
         return reservationMapper.toCreateReservationResponse(reservationEntity);
+    }
+
+    public DeleteReservationResponse deleteReservation(
+            Long id
+    ) {
+        ReservationEntity reservation = reservationRepository.findById(id)
+                .orElseThrow(ReservationNotFoundException::new);
+
+        reservationRepository.delete(
+                reservation
+        );
+
+        return reservationMapper.toDeleteReservationResponse(reservation);
     }
 
     private void validateUser(UserEntity userEntity) {

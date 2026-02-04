@@ -11,6 +11,7 @@ public class Constant {
     public static final String EMAIL_EXIST_MSG = "Email already exists!";
     public static final String PHONE_NUMBER_EXIST_MSG = "Phone number already exists!";
     public static final String USERNAME_EXIST_MSG = "Username already exists!";
+    public static final String RESERVATION_NOT_FOUND_MSG = "Reservation Not Found!";
     public static final String SUCCESS_MSG = "Successfully Completed!";
     public static final String VALIDATION_ERROR_MSG = "Validation error!";
 
@@ -22,4 +23,6 @@ public class Constant {
     public static final String USER_ALREADY_EXIST_ERROR_CODE = "USR_001";
     public static final String USER_NOT_ACTIVE_ERROR_CODE = "USR_002";
     public static final String USER_NOT_FOUND_ERROR_CODE = "USR_004";
+
+    public static final String RESERVATION_NOT_FOUND_ERROR_CODE = "RES_004";
 }
