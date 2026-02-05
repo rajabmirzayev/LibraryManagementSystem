@@ -23,4 +23,5 @@ public class BookEntity {
     boolean available;
     String description;
     int stock;
+    Integer pages;
 }

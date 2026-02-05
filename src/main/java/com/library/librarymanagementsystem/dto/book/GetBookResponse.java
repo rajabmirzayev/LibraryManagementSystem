@@ -23,4 +23,5 @@ public class GetBookResponse {
     boolean available;
     String description;
     Integer stock;
+    Integer pages;
 }

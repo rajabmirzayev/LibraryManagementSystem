@@ -18,6 +18,7 @@ public class BookMapper {
                 .available(bookEntity.isAvailable())
                 .description(bookEntity.getDescription())
                 .stock(bookEntity.getStock())
+                .pages(bookEntity.getPages())
                 .build();
     }
 
@@ -30,6 +31,7 @@ public class BookMapper {
                 .available(true)
                 .description(createBookRequest.getDescription())
                 .stock(createBookRequest.getStock())
+                .pages(createBookRequest.getPages())
                 .build();
     }
 
@@ -42,6 +44,7 @@ public class BookMapper {
                 .available(updateBookRequest.getAvailable())
                 .description(updateBookRequest.getDescription())
                 .stock(updateBookRequest.getStock())
+                .pages(updateBookRequest.getPages())
                 .build();
     }
 
@@ -54,6 +57,7 @@ public class BookMapper {
                 .genre(bookEntity.getGenre())
                 .description(bookEntity.getDescription())
                 .stock(bookEntity.getStock())
+                .pages(bookEntity.getPages())
                 .build();
     }
 
@@ -67,6 +71,7 @@ public class BookMapper {
                 .available(bookEntity.isAvailable())
                 .description(bookEntity.getDescription())
                 .stock(bookEntity.getStock())
+                .pages(bookEntity.getPages())
                 .build();
     }
 
@@ -80,6 +85,7 @@ public class BookMapper {
                 .available(bookEntity.isAvailable())
                 .description(bookEntity.getDescription())
                 .stock(bookEntity.getStock())
+                .pages(bookEntity.getPages())
                 .build();
     }
 }

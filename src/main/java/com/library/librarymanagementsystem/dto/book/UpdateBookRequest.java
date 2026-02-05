@@ -33,7 +33,11 @@ public class UpdateBookRequest {
     @Size(max = 300, message = "Description must be between 0 and 300 characters")
     String description;
 
-    @Min(0)
-    @NotNull
+    @Min(value = 0, message = "Stock must be minimum 0")
+    @NotNull(message = "Stock must not be null")
     Integer stock;
+
+    @Min(value = 0, message = "Pages must be minimum 0")
+    @NotNull(message = "Pages must not be null")
+    Integer pages;
 }

@@ -33,4 +33,8 @@ public class CreateBookRequest {
     @Min(value = 0, message = "Stock must be minimum 0")
     @NotNull(message = "Stock must not be null")
     Integer stock;
+
+    @Min(value = 0, message = "Pages must be minimum 0")
+    @NotNull(message = "Pages must not be null")
+    Integer pages;
 }
