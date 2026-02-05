@@ -108,6 +108,13 @@ public class UserService {
         return userMapper.toGetUserResponse(user);
     }
 
+    public GetUserResponse getUserByUsername(String username) {
+        UserEntity user = userRepository.findByUsername(username)
+                .orElseThrow(UserNotFoundException::new);
+
+        return userMapper.toGetUserResponse(user);
+    }
+
     public UpdateUserResponse deactivateUser(Long id) {
         UserEntity user = userRepository.findById(id)
                 .orElseThrow(UserNotFoundException::new);

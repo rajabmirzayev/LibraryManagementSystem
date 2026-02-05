@@ -49,11 +49,19 @@ public class UserController {
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/id/{id}")
     public ResponseEntity<@NonNull ApiResponse<GetUserResponse>> getUserById(
             @PathVariable Long id
     ) {
         var response = userService.getUserById(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    @GetMapping("{username}")
+    public ResponseEntity<@NonNull ApiResponse<GetUserResponse>> getUserByUsername(
+            @PathVariable String username
+    ) {
+        var response = userService.getUserByUsername(username);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 
